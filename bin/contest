@@ -1,0 +1,22 @@
+  #!/bin/zsh
+  # Usage: contest <contest-name> <problem1> <problem2> ...
+  # Example: contest abc390 a b c d e f g h
+
+  if [ $# -lt 2 ]; then
+      echo "Usage: contest <contest-name> <problem1> [problem2] ..."
+      echo "Example: contest abc390 a b c d e f g h"
+      exit 1
+  fi
+
+  contest_name=$1
+  shift
+
+  mkdir -p "$contest_name"
+
+  for name in "$@"; do
+      touch "$contest_name/${name}.cpp"
+      echo "Created $contest_name/${name}.cpp"
+  done
+
+  touch "$contest_name/test.in"
+  echo "Created $contest_name/test.in"
